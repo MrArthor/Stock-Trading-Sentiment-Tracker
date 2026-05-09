@@ -1,0 +1,82 @@
+# SmartTrader Configuration File
+
+# API Keys and Authentication
+broker:
+  type: "kite"  # zerodha
+  api_key: ""  # Fill with your API key
+  access_token: ""  # Fill after login
+  secret_key: ""  # For request signing
+
+# LLM Configuration
+llm:
+  provider: "groq"  # groq, openai, ollama
+  model: "mixtral-8x7b-32768"  # For Groq
+  api_key: ""  # Fill with your API key
+  temperature: 0.5
+  
+# News Sources
+news_sources:
+  - "moneycontrol"
+  - "bseindia"
+  - "nseindia"
+  - "economictimes"
+  - "reuters"
+  - "bloomberg"
+  - "rss_feeds"  # Generic RSS feeds
+
+# Trading Configuration
+trading:
+  enabled: true
+  trading_hours_start: "09:15"  # IST Format
+  trading_hours_end: "15:30"
+  
+  # Risk Management
+  max_loss_per_trade: 2.0  # Percentage
+  max_daily_loss: 5.0  # Percentage
+  max_positions: 10
+  position_size: 1.0  # Base size (will be adjusted)
+  
+  # Exit Strategy
+  profit_target: 3.0  # Percentage
+  stop_loss: 1.5  # Percentage
+  trailing_stop: 0.5  # Percentage
+  
+  # Timeframes
+  entry_timeframe: "5min"
+  analysis_interval: 5  # Minutes between analysis
+
+# Stocks to Monitor
+stocks:
+  - "INFY"
+  - "TCS"
+  - "RELIANCE"
+  - "WIPRO"
+  - "HDFC"
+  - "ICICIBANK"
+  - "MARUTI"
+  - "BAJAJFINSV"
+  - "LT"
+  - "HCLTECH"
+
+# Database
+database:
+  type: "sqlite"
+  path: "./data/smarttrader.db"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "./logs/smarttrader.log"
+  console: true
+
+# Simulator
+simulator:
+  enabled: true
+  initial_capital: 100000  # Rupees
+  commission_percent: 0.05
+  slippage_percent: 0.1
+  
+# API Endpoints for News
+api_endpoints:
+  news_api: "https://newsapi.org/v2"
+  economic_calendar: "https://tradingeconomics.com/api"

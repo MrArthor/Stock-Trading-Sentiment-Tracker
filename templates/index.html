@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTrader - AI-Powered Trading System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>SmartTrader</h1>
+            <p>AI-Powered Stock Market Trading & Analysis System</p>
+            <div class="header-controls">
+                <span id="engine-status" class="status-badge">STOPPED</span>
+                <button id="start-btn" class="btn btn-primary">Start Engine</button>
+                <button id="stop-btn" class="btn btn-danger">Stop Engine</button>
+                <button id="analyze-btn" class="btn btn-warning">Analyze Now</button>
+                <button id="export-btn" class="btn btn-info">Export Data</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            
+            <!-- Portfolio Statistics -->
+            <div class="card">
+                <h2>Portfolio Stats</h2>
+                <div class="stat-grid">
+                    <div class="stat">
+                        <label>Current Capital</label>
+                        <span id="current-capital" class="value">$0</span>
+                    </div>
+                    <div class="stat">
+                        <label>Portfolio Value</label>
+                        <span id="portfolio-value" class="value">$0</span>
+                    </div>
+                    <div class="stat">
+                        <label>Total P&L</label>
+                        <span id="total-pnl" class="value pnl">$0</span>
+                    </div>
+                    <div class="stat">
+                        <label>Daily P&L</label>
+                        <span id="daily-pnl" class="value pnl">$0</span>
+                    </div>
+                    <div class="stat">
+                        <label>Return %</label>
+                        <span id="return-percent" class="value">0%</span>
+                    </div>
+                    <div class="stat">
+                        <label>Win Rate</label>
+                        <span id="win-rate" class="value">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Open Positions -->
+            <div class="card">
+                <h2>Open Positions</h2>
+                <div id="positions-container">
+                    <table class="positions-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Quantity</th>
+                                <th>Entry Price</th>
+                                <th>Current Price</th>
+                                <th>P&L</th>
+                                <th>P&L %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="positions-table-body">
+                            <tr><td colspan="6" style="text-align: center; color: #999;">No open positions</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Active Signals -->
+            <div class="card">
+                <h2>Active Trading Signals</h2>
+                <div id="signals-container">
+                    <table class="signals-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Signal</th>
+                                <th>Entry Price</th>
+                                <th>Confidence</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="signals-table-body">
+                            <tr><td colspan="5" style="text-align: center; color: #999;">No active signals</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recent Trades -->
+            <div class="card">
+                <h2>Recent Closed Trades</h2>
+                <div id="trades-container">
+                    <table class="trades-table">
+                        <thead>
+                            <tr>
+                                <th>Symbol</th>
+                                <th>Entry</th>
+                                <th>Exit</th>
+                                <th>Quantity</th>
+                                <th>P&L</th>
+                                <th>P&L %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trades-table-body">
+                            <tr><td colspan="6" style="text-align: center; color: #999;">No closed trades</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="card">
+                <h2>Performance Metrics</h2>
+                <div class="metric-grid">
+                    <div class="metric">
+                        <label>Total Trades</label>
+                        <span id="total-trades">0</span>
+                    </div>
+                    <div class="metric">
+                        <label>Winning Trades</label>
+                        <span id="winning-trades">0</span>
+                    </div>
+                    <div class="metric">
+                        <label>Losing Trades</label>
+                        <span id="losing-trades">0</span>
+                    </div>
+                    <div class="metric">
+                        <label>Profit Factor</label>
+                        <span id="profit-factor">0</span>
+                    </div>
+                    <div class="metric">
+                        <label>Avg Profit</label>
+                        <span id="avg-profit">$0</span>
+                    </div>
+                    <div class="metric">
+                        <label>Avg Loss</label>
+                        <span id="avg-loss">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- P&L Chart -->
+            <div class="card full-width">
+                <h2>P&L History Chart</h2>
+                <canvas id="pnl-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
